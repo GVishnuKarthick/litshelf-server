@@ -1,0 +1,300 @@
+@BookLibraryApi_HostAddress = http://localhost:5175
+@Token = your_jwt_token_here
+
+### Variables - Update these after login
+@AuthToken = 
+@UserId = 
+@BookId = test-book-123
+@ReadingListId = 
+@ReadingListItemId = 
+
+###############################################
+# AUTHENTICATION ENDPOINTS
+###############################################
+
+### 1. POST - Sign Up (Register)
+POST {{BookLibraryApi_HostAddress}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Vishnu Karthick",
+  "email": "gvishnu1205@gmail.com",
+  "password": "Vishnu/1295"
+}
+
+### 2. POST - Login (Get JWT Token)
+POST {{BookLibraryApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "test2@gmail.com",
+  "password": "PlainPass123"
+}
+
+### Copy the token from response and update @AuthToken variable above
+
+###############################################
+# BOOKS ENDPOINTS (Require Authentication)
+###############################################
+
+### 3. GET - Get All Books
+GET {{BookLibraryApi_HostAddress}}/api/books
+Authorization: Bearer {{AuthToken}}
+
+### 4. GET - Get Book by ID
+GET {{BookLibraryApi_HostAddress}}/api/books/{{BookId}}
+Authorization: Bearer {{AuthToken}}
+
+### 5. POST - Add a Book
+POST {{BookLibraryApi_HostAddress}}/api/books/add
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "id": "{{BookId}}",
+  "title": "Test Book Title",
+  "author": "Test Author",
+  "description": "This is a test book description",
+  "coverUrl": "https://example.com/cover.jpg"
+}
+
+### 6. PUT - Update Book
+PUT {{BookLibraryApi_HostAddress}}/api/books/{{BookId}}
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "id": "{{BookId}}",
+  "title": "Updated Book Title",
+  "author": "Updated Author",
+  "description": "Updated description",
+  "coverUrl": "https://example.com/updated-cover.jpg"
+}
+
+### 7. DELETE - Delete Book
+DELETE {{BookLibraryApi_HostAddress}}/api/books/{{BookId}}
+Authorization: Bearer {{AuthToken}}
+
+### 8. GET - Search Books
+GET {{BookLibraryApi_HostAddress}}/api/books/search?query=harry+potter
+Authorization: Bearer {{AuthToken}}
+
+### 9. POST - Upload Book Cover (multipart/form-data)
+# Note: This requires a file upload. Use a tool like Postman or curl for actual file uploads.
+# POST {{BookLibraryApi_HostAddress}}/api/books/upload-cover?bookId={{BookId}}
+# Authorization: Bearer {{AuthToken}}
+# Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+# 
+# ------WebKitFormBoundary7MA4YWxkTrZu0gW
+# Content-Disposition: form-data; name="file"; filename="cover.jpg"
+# Content-Type: image/jpeg
+# 
+# < ./cover.jpg
+# ------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###############################################
+# READING LISTS ENDPOINTS (Require Authentication)
+###############################################
+
+### 10. GET - Get Reading List by ID
+GET {{BookLibraryApi_HostAddress}}/api/readinglists/{{ReadingListId}}
+Authorization: Bearer {{AuthToken}}
+
+### 11. POST - Create Reading List
+POST {{BookLibraryApi_HostAddress}}/api/readinglists
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "name": "My To-Read List"
+}
+
+### Copy the Id from response and update @ReadingListId variable above
+
+### 12. PUT - Update Reading List
+PUT {{BookLibraryApi_HostAddress}}/api/readinglists/{{ReadingListId}}
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "name": "Updated List Name"
+}
+
+### 13. DELETE - Delete Reading List
+DELETE {{BookLibraryApi_HostAddress}}/api/readinglists/{{ReadingListId}}
+Authorization: Bearer {{AuthToken}}
+
+### 14. GET - Get Reading List Item by ID
+GET {{BookLibraryApi_HostAddress}}/api/readinglists/item/{{ReadingListItemId}}
+Authorization: Bearer {{AuthToken}}
+
+### 15. POST - Add Item to Reading List
+POST {{BookLibraryApi_HostAddress}}/api/readinglists/item
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "readingListId": {{ReadingListId}},
+  "bookId": "{{BookId}}",
+  "progress": 0,
+  "reminderEnabled": false
+}
+
+### Copy the Id from response and update @ReadingListItemId variable above
+
+### 16. PUT - Update Reading List Item
+PUT {{BookLibraryApi_HostAddress}}/api/readinglists/item/{{ReadingListItemId}}
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "progress": 75,
+  "reminderEnabled": true
+}
+
+### 17. DELETE - Delete Reading List Item
+DELETE {{BookLibraryApi_HostAddress}}/api/readinglists/item/{{ReadingListItemId}}
+Authorization: Bearer {{AuthToken}}
+
+### 18. PUT - Update Reading Progress
+PUT {{BookLibraryApi_HostAddress}}/api/readinglists/progress/{{ReadingListItemId}}
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "progress": 50
+}
+
+### 19. PUT - Update Reading Progress to 100%
+PUT {{BookLibraryApi_HostAddress}}/api/readinglists/progress/{{ReadingListItemId}}
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "progress": 100
+}
+
+### 20. GET - Get All Reading Lists (for verification)
+GET {{BookLibraryApi_HostAddress}}/api/readinglists
+Authorization: Bearer {{AuthToken}}
+
+###############################################
+# REVIEWS ENDPOINTS (Require Authentication)
+###############################################
+
+### 21. GET - Get All My Reviews
+GET {{BookLibraryApi_HostAddress}}/api/reviews/my
+Authorization: Bearer {{AuthToken}}
+
+### 22. GET - Get All Reviews
+GET {{BookLibraryApi_HostAddress}}/api/reviews
+Authorization: Bearer {{AuthToken}}
+
+### 23. POST - Add Review
+POST {{BookLibraryApi_HostAddress}}/api/reviews
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "bookId": "{{BookId}}",
+  "rating": 5,
+  "comment": "This is an excellent book! Highly recommended."
+}
+
+### 24. PUT - Update Review
+PUT {{BookLibraryApi_HostAddress}}/api/reviews/1
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "bookId": "{{BookId}}",
+  "rating": 4,
+  "comment": "Updated review comment"
+}
+
+### 25. DELETE - Delete Review
+DELETE {{BookLibraryApi_HostAddress}}/api/reviews/1
+Authorization: Bearer {{AuthToken}}
+
+###
+### 13. DELETE - Delete Reading List
+DELETE {{BookLibraryApi_HostAddress}}/api/readinglists/{{ReadingListId}}
+Authorization: Bearer {{AuthToken}}
+
+# Expected: 204 No Content (or 200 OK with message)
+# If 404: list doesn't exist
+# If 401: invalid/expired token
+# If 403: user doesn't own the list
+### 26. POST - Add Another Review (should fail - duplicate review)
+POST {{BookLibraryApi_HostAddress}}/api/reviews
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "bookId": "{{BookId}}",
+  "rating": 4,
+  "comment": "Trying to add duplicate review"
+}
+
+### 27. GET - Get Reviews for a Book (for verification)
+GET {{BookLibraryApi_HostAddress}}/api/reviews/{{BookId}}
+Authorization: Bearer {{AuthToken}}
+
+###############################################
+# ERROR TESTING - Invalid Requests
+###############################################
+
+### 14. POST - Sign Up with Invalid Data (Missing Email)
+POST {{BookLibraryApi_HostAddress}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "password": "Test@123456"
+}
+
+### 15. POST - Add Book with Invalid Data (Missing Title)
+POST {{BookLibraryApi_HostAddress}}/api/books/add
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "id": "test-book-456",
+  "author": "Test Author"
+}
+
+### 16. PUT - Update Progress with Invalid Value (> 100)
+PUT {{BookLibraryApi_HostAddress}}/api/readinglists/progress/{{ReadingListItemId}}
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "progress": 150
+}
+
+### 17. POST - Add Review with Invalid Rating (> 5)
+POST {{BookLibraryApi_HostAddress}}/api/reviews
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "bookId": "{{BookId}}",
+  "rating": 10,
+  "comment": "Invalid rating test"
+}
+
+
+### Delete non-existent list (should return 404)
+DELETE {{BookLibraryApi_HostAddress}}/api/readinglists/999999
+Authorization: Bearer {{AuthToken}}
+
+### 11. POST - Create Reading List
+POST {{BookLibraryApi_HostAddress}}/api/readinglists
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "name": "My To-Read List"
+}
+
+# After success → copy the "id" from response body
+# Then update variable: @ReadingListId = [pasted id here]
